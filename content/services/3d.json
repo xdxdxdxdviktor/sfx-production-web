@@ -9,10 +9,27 @@
   "icon": "3d",
   "theme": "3d",
   "img": "product3d",
-  "hero_image": "",
+  "hero_image": "/assets/uploads/3d-model-areal-5.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/uploads/3d-model-areal-1.jpg",
+      "alt": "3D model výcvikového areálu v nočním osvětlení"
+    },
+    {
+      "image": "/assets/uploads/3d-model-areal-2.jpg",
+      "alt": "3D model vnitřní dispozice cvičné budovy"
+    },
+    {
+      "image": "/assets/uploads/3d-model-areal-3.jpg",
+      "alt": "3D model haly s červenou střechou"
+    },
+    {
+      "image": "/assets/uploads/3d-model-areal-4.jpg",
+      "alt": "3D model hrázděné budovy a slaňovací věže"
+    }
+  ],
   "cs": {
     "t": "3D a Blender",
     "h1": "3D modelování, produktové rendery a animace",
@@ -24,7 +41,9 @@
     },
     "intro": [
       "Postavíme 3D model produktu podle výkresů, CAD dat nebo fotek a rozměrů a vyrenderujeme ho ve fotorealistické kvalitě. Rendery použijete v e-shopu, katalogu, na billboardu i v reklamním spotu.",
-      "Výhoda 3D je v opakovatelnosti: z jednoho modelu připravíte libovolné barevné varianty, nové úhly nebo animaci, aniž byste znovu fotili. Pracujeme v Blenderu a výstupy ladíme tak, aby šly vedle skutečných fotek."
+      "Výhoda 3D je v opakovatelnosti: z jednoho modelu připravíte libovolné barevné varianty, nové úhly nebo animaci, aniž byste znovu fotili. Pracujeme v Blenderu a výstupy ladíme tak, aby šly vedle skutečných fotek.",
+      "3D model se hodí i tam, kde fotka nestačí: řez výrobkem, rozložený pohled na jednotlivé díly, animace funkce nebo produkt, který zatím fyzicky neexistuje. Z hotového modelu připravíme statické rendery i krátké animace pro web a sociální sítě.",
+      "3D umíme spojit s natáčením, například vložit animovaný model do reklamního spotu nebo vytvořit model celého areálu pro prezentaci, jako u modelu výcvikového centra v našich ukázkách. Spolupracujeme s firmami z Ústeckého a Libereckého kraje i z Prahy a podklady stačí poslat e-mailem. Rádi vám předem ukážeme, jak bude výsledek vypadat, na náhledu jednoho pohledu."
     ],
     "who": [
       "Výrobci před uvedením produktu na trh",

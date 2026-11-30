@@ -10,7 +10,7 @@
     "strih"
   ],
   "vertical": false,
-  "place": "",
+  "place": "Čížkovice",
   "client": "",
   "poster": "/assets/portfolio/hlas-obcanu.jpg",
   "preview": "/assets/portfolio/hlas-obcanu.mp4",
@@ -23,5 +23,5 @@
     "t": "Election campaign video",
     "d": "A campaign video with the candidate on location, aerials of the town and graphics with the key topics."
   },
-  "region": ""
+  "region": "ustecky-kraj"
 }

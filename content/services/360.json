@@ -9,10 +9,27 @@
   "icon": "360",
   "theme": "vr",
   "img": "interior",
-  "hero_image": "",
+  "hero_image": "/assets/portfolio/usti-byt.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/portfolio/usti-byt.jpg",
+      "alt": "Ústí nad Labem, okolí prodávaného bytu z dronu"
+    },
+    {
+      "image": "/assets/portfolio/litomerice-byt.jpg",
+      "alt": "Litoměřice, lokalita bytu z leteckého záběru"
+    },
+    {
+      "image": "/assets/portfolio/cizkovice-byt.jpg",
+      "alt": "Čížkovice, bytové domy z výšky"
+    },
+    {
+      "image": "/assets/portfolio/praha-stodulky.jpg",
+      "alt": "Praha-Stodůlky, park v sousedství bytu"
+    }
+  ],
   "cs": {
     "t": "360° / Matterport",
     "h1": "Virtuální prohlídky Matterport 360°",
@@ -24,7 +41,9 @@
     },
     "intro": [
       "Virtuální prohlídka Matterport je 3D model prostoru, kterým se návštěvník volně pohybuje v prohlížeči na počítači i mobilu. Vidí dispozici, rozměry a návaznost místností lépe než na fotkách.",
-      "Prostor naskenujeme během jedné návštěvy, doplníme půdorys, popisky a body zájmu a předáme odkaz i kód pro vložení na web nebo do inzerátu. Prohlídka šetří prohlídky naprázdno a přivede zájemce, kteří už jsou rozhodnutí."
+      "Prostor naskenujeme během jedné návštěvy, doplníme půdorys, popisky a body zájmu a předáme odkaz i kód pro vložení na web nebo do inzerátu. Prohlídka šetří prohlídky naprázdno a přivede zájemce, kteří už jsou rozhodnutí.",
+      "Prohlídky dělají největší rozdíl u bytů a domů na prodej nebo k pronájmu, kde ušetří čas makléři i zájemcům. Zájemce si byt projde večer z gauče, porovná ho s dalšími nabídkami a na osobní prohlídku přijde už s konkrétními otázkami, nebo vůbec nepřijde a nikoho nezdrží.",
+      "Matterport prohlídku umíme doplnit o video nemovitosti a letecké záběry okolí, aby inzerát ukázal byt zevnitř i zvenku. Skenujeme v Ústeckém a Libereckém kraji i v Praze, po domluvě také větší komerční prostory, hotely, penziony a showroomy. Prohlídku lze kdykoli aktualizovat nebo doplnit o nové body zájmu."
     ],
     "who": [
       "Prodej a pronájem nemovitostí",

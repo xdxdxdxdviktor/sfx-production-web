@@ -28,13 +28,15 @@
     "t": "Ústecký kraj",
     "h1": "Video produkce, foto a dron v Ústeckém kraji",
     "seo": {
-      "title": "Video, foto a dron – Ústí nad Labem a Ústecký kraj",
+      "title": "Natáčení videa a dron v Ústeckém kraji",
       "desc": "Natáčení videí, fotografie, letecké záběry dronem a 360° prohlídky v Ústí nad Labem, Děčíně, Teplicích, Mostě a celém Ústeckém kraji. Nezávazná poptávka."
     },
     "lead": "Ústecký kraj je naše domovská oblast. Natáčíme a fotíme od Děčína po Chomutov, od firem a průmyslu po krajinu Českého středohoří.",
     "intro": [
       "Pro firmy z Ústeckého kraje připravujeme firemní a náborová videa, produktové fotky, letecké záběry dronem i virtuální prohlídky prostor. Výroba, logistika a průmysl tu mají silnou tradici a dobré video pomůže ukázat lidi, kteří za nimi stojí.",
-      "Krajina kolem Labe, České středohoří, Krušné hory a České Švýcarsko je skvělá kulisa pro reklamu, turistické video i letecké záběry. Termín přizpůsobíme světlu a počasí, protože jsme kousek."
+      "Krajina kolem Labe, České středohoří, Krušné hory a České Švýcarsko je skvělá kulisa pro reklamu, turistické video i letecké záběry. Termín přizpůsobíme světlu a počasí, protože jsme kousek.",
+      "Nejčastěji natáčíme v Ústí nad Labem, Litoměřicích, Teplicích, Děčíně a Roudnici nad Labem a v obcích Českého středohoří. Kraj známe z desítek zakázek, od leteckých záběrů rodinných domů po firemní a gastro videa, takže víme, kde se otevírají nejlepší výhledy a kdy je na místě ideální světlo.",
+      "Na natáčení v kraji neúčtujeme vysoké cestovné a termín se dá často domluvit během pár dní. V ukázkách práce najdete videa nemovitostí z Ústí nad Labem, Litoměřic, Úštěku, Čížkovic, Lhoty u Třebenic nebo Třebušína."
     ],
     "faq": [
       {
@@ -77,5 +79,6 @@
         "a": "Strict rules apply in the national park and flying is usually prohibited. We suggest locations outside protected areas or apply for an exemption where possible."
       }
     ]
-  }
+  },
+  "hero_image": "/assets/portfolio/lhota-u-trebenic.jpg"
 }

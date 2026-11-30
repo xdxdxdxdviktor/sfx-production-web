@@ -9,10 +9,31 @@
   "icon": "video",
   "theme": "video",
   "img": "festival",
-  "hero_image": "",
+  "hero_image": "/assets/portfolio/akcni-film.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/portfolio/innotactical-cbrn.jpg",
+      "alt": "Firemní video o ochraně před CBRN hrozbami, specialista v ochranném obleku"
+    },
+    {
+      "image": "/assets/portfolio/zavodni-okruh.jpg",
+      "alt": "Záznam závodů v driftingu, auto v kouři na závodním okruhu"
+    },
+    {
+      "image": "/assets/portfolio/hlas-obcanu.jpg",
+      "alt": "Letecký záběr obce pro video místního sdružení"
+    },
+    {
+      "image": "/assets/portfolio/bar-drinky.jpg",
+      "alt": "Reel pro bar, detail koktejlů na baru"
+    },
+    {
+      "image": "/assets/uploads/akcni-film-2.jpg",
+      "alt": "Natáčení akční scény s vozidly na cvičišti"
+    }
+  ],
   "cs": {
     "t": "Video produkce",
     "h1": "Video produkce a natáčení videí",
@@ -24,7 +45,9 @@
     },
     "intro": [
       "Natáčíme reklamní spoty, firemní a náborová videa, záznamy eventů i pravidelný obsah pro Instagram, TikTok a YouTube. Než zapneme kameru, ujasníme si, komu je video určené a co má divák udělat, až dokouká.",
-      "Celou výrobu máte pod jednou střechou: námět a scénář, natáčecí den s kamerou, světly a zvukem, střih, color grading, titulky i hudbu. Z jednoho natáčení připravíme verze pro všechny kanály, kde video použijete."
+      "Celou výrobu máte pod jednou střechou: námět a scénář, natáčecí den s kamerou, světly a zvukem, střih, color grading, titulky i hudbu. Z jednoho natáčení připravíme verze pro všechny kanály, kde video použijete.",
+      "Natáčíme po celém Ústeckém a Libereckém kraji i v Praze, nejčastěji v Ústí nad Labem, Litoměřicích, Teplicích a Liberci. Přijedeme za vámi, takže firma nemusí nikam převážet produkty ani lidi a natáčení zapadne do běžného pracovního dne.",
+      "Ke každému videu dostanete jasný harmonogram: kdy proběhne natáčení, kdy uvidíte první verzi a kolik kol úprav je v ceně. Výsledek předáváme ve formátech pro web, sociální sítě i prezentace. Na přání připravíme krátké upoutávky a verze s titulky, které fungují i bez zvuku, protože většina lidí sleduje videa na telefonu potichu."
     ],
     "who": [
       "Firmy a značky, které chtějí představit produkt nebo tým",

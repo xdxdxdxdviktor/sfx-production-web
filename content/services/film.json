@@ -9,10 +9,27 @@
   "icon": "film",
   "theme": "film",
   "img": "factory",
-  "hero_image": "",
+  "hero_image": "/assets/portfolio/akcni-film.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/uploads/akcni-film-2.jpg",
+      "alt": "Akční film: příjezd vozidel na místo zásahu"
+    },
+    {
+      "image": "/assets/uploads/akcni-film-3.jpg",
+      "alt": "Akční film: zásahová jednotka za krytem"
+    },
+    {
+      "image": "/assets/uploads/akcni-film-4.jpg",
+      "alt": "Akční film: postup jednotky kolem vozidla"
+    },
+    {
+      "image": "/assets/portfolio/zavodni-okruh.jpg",
+      "alt": "Dynamické záběry z driftových závodů"
+    }
+  ],
   "cs": {
     "t": "Filmová produkce",
     "h1": "Filmová produkce, hudební klipy a krátké filmy",
@@ -24,7 +41,9 @@
     },
     "intro": [
       "Produkujeme hudební klipy, krátké filmy, dokumenty a reklamy s větším štábem. Postaráme se o rozpočet, sestavení štábu, lokace, povolení a řízení natáčecích dnů.",
-      "S režisérem a kameramanem ladíme vizuální styl od moodboardu po finální color grading. Můžeme dodat celou produkci, nebo jen techniku a lidi, které váš projekt potřebuje."
+      "S režisérem a kameramanem ladíme vizuální styl od moodboardu po finální color grading. Můžeme dodat celou produkci, nebo jen techniku a lidi, které váš projekt potřebuje.",
+      "Máme zkušenosti s akčními scénami, prací s rekvizitami a natáčením v náročném terénu, jak ukazuje akční film s taktickým výcvikem v našich ukázkách. Natáčecí den plánujeme podrobně, aby se na place neztrácel čas a celý štáb věděl, co a kdy se točí.",
+      "Lokace hledáme v Ústeckém a Libereckém kraji, v Českém středohoří i v Praze. Pomůžeme zajistit povolení k natáčení, techniku, světla i zázemí pro herce a po natáčení se postaráme o střih, zvuk, color grading a finální výstup pro festival, web nebo televizi. Natáčíme a fotíme v Ústeckém a Libereckém kraji i v Praze. Rádi se zapojíme už ve fázi nápadu a pomůžeme odhadnout, co je s daným rozpočtem reálné."
     ],
     "who": [
       "Krátké filmy a studentské projekty",

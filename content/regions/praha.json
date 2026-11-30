@@ -40,7 +40,9 @@
     "lead": "Natáčíme a fotíme v celé Praze, od kanceláří v centru po haly a showroomy na okraji města. Firmy, eventy, reality i obsah pro sociální sítě.",
     "intro": [
       "V Praze nejčastěji vznikají firemní a náborová videa, záznamy konferencí a eventů, portréty týmu a fotky kanceláří. Natáčení naplánujeme tak, aby co nejméně zdrželo váš provoz.",
-      "Pro realitní kanceláře a developery fotíme byty, domy i komerční prostory a připravujeme virtuální prohlídky Matterport. Nad Prahou platí přísnější pravidla pro drony, a proto lety plánujeme a povolení vyřizujeme předem."
+      "Pro realitní kanceláře a developery fotíme byty, domy i komerční prostory a připravujeme virtuální prohlídky Matterport. Nad Prahou platí přísnější pravidla pro drony, a proto lety plánujeme a povolení vyřizujeme předem.",
+      "V Praze natáčíme pro firmy, agentury, realitní kanceláře a gastro podniky ve všech městských částech, od centra po sídliště jako Stodůlky, kde vzniklo jedno z našich realitních videí. Umíme se přizpůsobit provozu kanceláře nebo restaurace a natáčet i mimo otevírací dobu.",
+      "Létání dronem je v Praze kvůli letištím a ochranným pásmům náročnější. Vždy dopředu ověříme, kde a v jaké výšce je let povolený, a když povolení získat nejde, navrhneme jiné řešení, například záběry z vyvýšeného místa."
     ],
     "faq": [
       {
@@ -61,7 +63,7 @@
     "t": "Prague",
     "h1": "Video production, photography and drone in Prague",
     "seo": {
-      "title": "Video production, photographer and drone – Prague",
+      "title": "Video, photo and drone filming in Prague",
       "desc": "Corporate videos, ads and events, professional photography, drone and 360° tours all over Prague, from the centre to the outskirts. Free enquiry."
     },
     "lead": "We film and photograph all over Prague, from offices in the centre to halls and showrooms on the edge of the city. Companies, events, property and social content.",
@@ -83,5 +85,6 @@
         "a": "Yes, including multiple cameras, stage sound and a quick edit for social media."
       }
     ]
-  }
+  },
+  "hero_image": "/assets/portfolio/praha-stodulky.jpg"
 }

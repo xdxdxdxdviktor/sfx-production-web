@@ -9,10 +9,31 @@
   "icon": "foto",
   "theme": "foto",
   "img": "product",
-  "hero_image": "",
+  "hero_image": "/assets/portfolio/kavarna-snidane.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/portfolio/bar-drinky.jpg",
+      "alt": "Fotografie koktejlů pro bar"
+    },
+    {
+      "image": "/assets/portfolio/kavarna-snidane.jpg",
+      "alt": "Snídaně v kavárně, detail jídla"
+    },
+    {
+      "image": "/assets/portfolio/severni-terasa.jpg",
+      "alt": "Sídliště Severní Terasa v Ústí nad Labem z výšky"
+    },
+    {
+      "image": "/assets/portfolio/litomerice-byt.jpg",
+      "alt": "Litoměřice z dronu pro prezentaci bytu"
+    },
+    {
+      "image": "/assets/portfolio/ustek-dum.jpg",
+      "alt": "Úštěk, letecká fotografie historického centra"
+    }
+  ],
   "cs": {
     "t": "Fotografie",
     "h1": "Produktová, architektonická a firemní fotografie",
@@ -24,7 +45,9 @@
     },
     "intro": [
       "Fotíme produkty pro e-shopy a katalogy, architekturu a interiéry pro developery a realitní kanceláře, portréty týmu i reportáže z firemních akcí. Každé focení začíná krátkým plánem: kde se fotky použijí, v jakém poměru stran a jak mají působit.",
-      "V ceně je výběr nejlepších snímků, retuš a barevné sjednocení celé série. Dostanete hotové fotky připravené pro web i tisk, ne neupravená data z karty."
+      "V ceně je výběr nejlepších snímků, retuš a barevné sjednocení celé série. Dostanete hotové fotky připravené pro web i tisk, ne neupravená data z karty.",
+      "Fotíme v ateliéru i přímo u klienta: v provozovně, restauraci, kanceláři nebo na stavbě. U gastronomie a produktů hlídáme světlo a detail, aby jídlo, materiál nebo výrobek vypadaly na fotce stejně dobře jako ve skutečnosti a fotky se daly použít na webu, v menu i v tisku.",
+      "Focení snadno spojíme s natáčením videa nebo s leteckými záběry dronem, takže během jedné návštěvy vznikne kompletní obsah pro web, sociální sítě i inzerci. Fotíme v Ústí nad Labem, Litoměřicích a okolí, v Liberci i v Praze a termín přizpůsobíme provozu podniku. Natáčíme a fotíme v Ústeckém a Libereckém kraji i v Praze."
     ],
     "who": [
       "E-shopy a výrobci",

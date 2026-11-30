@@ -9,22 +9,41 @@
   "icon": "viz",
   "theme": "viz",
   "img": "building",
-  "hero_image": "",
+  "hero_image": "/assets/uploads/3d-model-areal-5.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/uploads/3d-model-areal-5.jpg",
+      "alt": "Vizualizace celého areálu s budovami a zelení"
+    },
+    {
+      "image": "/assets/uploads/3d-model-areal-4.jpg",
+      "alt": "Vizualizace hrázděné budovy"
+    },
+    {
+      "image": "/assets/uploads/3d-model-areal-1.jpg",
+      "alt": "Noční vizualizace areálu"
+    },
+    {
+      "image": "/assets/uploads/3d-model-areal-3.jpg",
+      "alt": "Vizualizace haly s okolím"
+    }
+  ],
   "cs": {
     "t": "Vizualizace",
     "h1": "Architektonické a interiérové vizualizace",
     "s": "Architektonické a interiérové vizualizace.",
     "lead": "Prodávejte byty a domy dřív, než stojí. Vizualizace ukáže světlo, materiály i atmosféru prostoru.",
     "seo": {
-      "title": "Architektonické vizualizace exteriérů a interiérů",
+      "title": "Architektonické vizualizace a průlety",
       "desc": "Fotorealistické vizualizace novostaveb, bytů a interiérů pro developery a architekty. Průlety projektem i zasazení do okolí. Pošlete nezávaznou poptávku."
     },
     "intro": [
       "Z výkresů a materiálových listů vytvoříme fotorealistické vizualizace exteriérů i interiérů. Kupující uvidí, jak bude dům vypadat při západu slunce, jak světlo padá do obývacího pokoje a jaké materiály architekt zvolil.",
-      "Vizualizaci umíme zasadit do skutečné fotky nebo leteckého záběru pozemku, připravit varianty materiálů a denní doby i plynulý průlet celým projektem. Výstupy použijete na webu projektu, v brožuře i na billboardu."
+      "Vizualizaci umíme zasadit do skutečné fotky nebo leteckého záběru pozemku, připravit varianty materiálů a denní doby i plynulý průlet celým projektem. Výstupy použijete na webu projektu, v brožuře i na billboardu.",
+      "Vizualizace pomáhají prodávat byty ještě před dokončením stavby a ukázat obci nebo investorovi, jak projekt zapadne do okolí. Hodí se také pro architektonické soutěže a projednání se sousedy, kde je potřeba projekt srozumitelně představit lidem bez znalosti výkresů.",
+      "Vedle statických obrázků připravujeme animované průlety a prezentace celých areálů, jako u modelu výcvikového centra v našich ukázkách. Pracujeme pro developery, architekty a obce z Ústeckého a Libereckého kraje i z Prahy. Natáčíme a fotíme v Ústeckém a Libereckém kraji i v Praze. Podklady stačí poslat e-mailem a první náhled připravíme ke schválení ještě před finálním výpočtem."
     ],
     "who": [
       "Developeři a prodej projektů",

@@ -9,10 +9,27 @@
   "icon": "strih",
   "theme": "strih",
   "img": "edit",
-  "hero_image": "",
+  "hero_image": "/assets/portfolio/zavodni-okruh.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/portfolio/akcni-film.jpg",
+      "alt": "Akční film, střih a color grading"
+    },
+    {
+      "image": "/assets/portfolio/innotactical-cbrn.jpg",
+      "alt": "Firemní spot s titulky a motion grafikou"
+    },
+    {
+      "image": "/assets/portfolio/kavarna-snidane.jpg",
+      "alt": "Reel na výšku pro kavárnu"
+    },
+    {
+      "image": "/assets/portfolio/hlas-obcanu.jpg",
+      "alt": "Video pro sociální sítě s grafikou"
+    }
+  ],
   "cs": {
     "t": "Střih a postprodukce",
     "h1": "Střih videa a postprodukce",
@@ -24,7 +41,9 @@
     },
     "intro": [
       "Stříháme firemní videa, obsah pro YouTube a sociální sítě, svatby, eventy i delší dokumentární formáty. Pošlete nám materiál z kamery nebo telefonu a my z něj složíme video s rytmem, příběhem a čistým zvukem.",
-      "Součástí postprodukce je color grading, který sjednotí záběry z různých kamer, čištění a mix zvuku, titulky a motion grafika. Z jednoho střihu připravíme verze na šířku i na výšku."
+      "Součástí postprodukce je color grading, který sjednotí záběry z různých kamer, čištění a mix zvuku, titulky a motion grafika. Z jednoho střihu připravíme verze na šířku i na výšku.",
+      "Postprodukce probíhá u nás ve studiu, takže materiál nemusí nikam cestovat a se střihačem se domluvíte napřímo. Rozpracovanou verzi posíláme ke schválení online a poznámky stačí napsat k časovému kódu, přesně tam, kde chcete změnu.",
+      "Pro firmy, které točí pravidelně, nabízíme dlouhodobou spolupráci: dodáte materiál a my z něj každý měsíc připravíme sadu krátkých videí ve stejném vizuálním stylu. Hodí se pro e-shopy, gastro i realitní kanceláře z Ústí nad Labem, Litoměřic, Liberce i Prahy. Natáčíme a fotíme v Ústeckém a Libereckém kraji i v Praze. Hotové video předáme ve všech potřebných formátech."
     ],
     "who": [
       "Firmy s vlastním natočeným materiálem",
@@ -99,7 +118,7 @@
     "s": "Editing, colour grading, sound, subtitles and motion graphics.",
     "lead": "Already have footage? We turn it into a story that keeps viewers watching to the end.",
     "seo": {
-      "title": "Video editing, colour grading and post-production",
+      "title": "Video editing, colour grading, post-production",
       "desc": "Editing of your footage, colour grading, sound clean-up and mix, subtitles and motion graphics. Versions for YouTube, Instagram and TikTok. Free enquiry."
     },
     "intro": [

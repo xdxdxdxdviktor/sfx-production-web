@@ -9,10 +9,31 @@
   "icon": "dron",
   "theme": "dron",
   "img": "aerial",
-  "hero_image": "",
+  "hero_image": "/assets/portfolio/lhota-u-trebenic.jpg",
   "hero_video": "",
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/portfolio/trebusin-chata.jpg",
+      "alt": "Letecký záběr chaty u rybníka Machčák v Třebušíně"
+    },
+    {
+      "image": "/assets/portfolio/roudnice-pozemek.jpg",
+      "alt": "Pozemek v Roudnici nad Labem z dronu"
+    },
+    {
+      "image": "/assets/portfolio/ustek-dum.jpg",
+      "alt": "Historické centrum Úštěku z ptačí perspektivy"
+    },
+    {
+      "image": "/assets/portfolio/praha-stodulky.jpg",
+      "alt": "Park v Praze-Stodůlkách z dronu pro video k prodeji bytu"
+    },
+    {
+      "image": "/assets/portfolio/usti-byt.jpg",
+      "alt": "Panorama Ústí nad Labem z dronu"
+    }
+  ],
   "cs": {
     "t": "Dron",
     "h1": "Letecké záběry a fotky z dronu",
@@ -24,7 +45,9 @@
     },
     "intro": [
       "Letecké záběry prodávají nemovitosti, dokumentují stavby a dávají eventům velkorysost. Natáčíme video i fotky ve vysokém rozlišení, plynule a bez rozmazaných horizontů.",
-      "Před každým letem zkontrolujeme vzdušný prostor a podmínky, v případě potřeby zajistíme povolení. Za špatného počasí nelétáme a náhradní termín domluvíme bez příplatku."
+      "Před každým letem zkontrolujeme vzdušný prostor a podmínky, v případě potřeby zajistíme povolení. Za špatného počasí nelétáme a náhradní termín domluvíme bez příplatku.",
+      "Dron nasazujeme nejčastěji u prodeje rodinných domů, pozemků a chat v Českém středohoří, u developerských projektů a při dokumentaci staveb. Ukáže, co z běžné fotky vidět není: tvar a hranice pozemku, sousedství, výhled do krajiny a vzdálenost k obchodům, škole nebo zastávce.",
+      "Letecké záběry kombinujeme se záběry ze země a s interiérem, takže vznikne ucelené video nemovitosti, obce nebo firmy. Kromě videa dodáme i sérii leteckých fotek pro inzerát, web a tiskoviny. Létáme v Ústeckém a Libereckém kraji i v Praze a u každé lokality dopředu prověříme omezené zóny, ochranná pásma letišť a chráněná území. Kromě nemovitostí natáčíme dronem i eventy, sportovní akce a krajinu pro obce a turistické cíle."
     ],
     "who": [
       "Realitní kanceláře a developeři",
