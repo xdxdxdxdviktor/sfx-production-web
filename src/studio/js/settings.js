@@ -1,6 +1,6 @@
 /* SFX Studio — Nastavení: připojení služeb a oslovení. */
 import { $, esc, ic, toast, store, confirmBox } from './lib.js';
-import { CFG, GH, UM, SB, secrets } from './api.js';
+import { CFG, GH, UM, SB, secrets, PUSH } from './api.js';
 import { header, user, ghUser, callName } from './main.js';
 
 export async function render(main){
@@ -17,6 +17,9 @@ export async function render(main){
     <section class="card span-6"><div class="card-h"><h2>Oslovení</h2></div>
       <label class="field"><span>Jak vás má Studio oslovovat</span><input class="in" id="cName" value="${esc(callName())}"></label>
       <button class="btn" id="cSave" style="margin-top:12px">${ic('check')}<span>Uložit</span></button></section>
+    ${sb ? `<section class="card span-12 push-card"><div class="card-h"><h2>Upozornění na telefonu</h2><span class="tag draft" id="pTag">…</span></div>
+      <p class="muted" style="margin:0 0 14px;max-width:70ch">Telefon pípne jako u SMS, když přijde nová poptávka, reference od klienta nebo když klient potvrdí nabídku. Zapněte to na každém zařízení, kde chcete upozornění dostávat.</p>
+      <div id="pBody"></div></section>` : ''}
     <section class="card span-6"><div class="card-h"><h2>Poptávky · databáze</h2><span class="tag ${sb?'live':'draft'}">${sb?'Zapnuto':'Vypnuto'}</span></div>
       <p class="muted" style="margin:0">${sb ? 'Poptávky z formuláře se ukládají do databáze Supabase a zároveň chodí e-mailem.' : 'Poptávky zatím chodí jen e-mailem. Databázi zapne správce webu, pak se tu objeví přihlášení e-mailem a heslem pro celý tým.'}</p></section>
     ${sb ? `<section class="card span-12"><div class="card-h"><h2>Tým · kdo má přístup</h2><span class="muted" id="tCount"></span></div>
@@ -25,6 +28,19 @@ export async function render(main){
       <form id="tAdd" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><input class="in" type="email" name="em" placeholder="email@kolegy.cz" required style="flex:1;min-width:200px"><input class="in" name="nm" placeholder="Jméno" style="flex:0 1 180px"><button class="btn gold" type="submit">${ic('plus')}<span>Přidat do týmu</span></button></form></section>` : ''}
   </div>`;
   if(sb){
+    const drawPush = async () => {
+      const box = $('#pBody'), tag = $('#pTag'); if(!box) return;
+      if(PUSH.ios() && !PUSH.standalone()){ tag.textContent = 'Nejdřív na plochu'; box.innerHTML = `<ol class="steps"><li>V Safari klepněte na <b>Sdílet</b> (čtvereček se šipkou).</li><li>Zvolte <b>Přidat na plochu</b>.</li><li>Otevřete SFX Studio z plochy a vraťte se sem.</li></ol><p class="muted" style="font-size:13px;margin:10px 0 0">iPhone posílá upozornění jen aplikacím přidaným na plochu (iOS 16.4 a novější).</p>`; return; }
+      if(!PUSH.supported()){ tag.textContent = 'Nepodporováno'; box.innerHTML = '<p class="muted" style="margin:0">Tento prohlížeč upozornění neumí. Zkuste Chrome, Safari (iPhone z plochy) nebo Edge.</p>'; return; }
+      const on = !!(await PUSH.current()) && Notification.permission === 'granted';
+      tag.className = 'tag ' + (on ? 'live' : 'draft'); tag.textContent = on ? 'Zapnuto' : 'Vypnuto';
+      box.innerHTML = on ? `<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn gold" id="pTest">${ic('bell')}<span>Poslat zkušební upozornění</span></button><button class="btn ghost" id="pOff">Vypnout na tomto zařízení</button></div>`
+        : `<button class="btn gold" id="pOn">${ic('bell')}<span>Zapnout upozornění</span></button>`;
+      $('#pOn') && ($('#pOn').onclick = async () => { try{ await PUSH.enable(user.login); toast('Upozornění jsou zapnutá.'); drawPush(); }catch(e){ toast(esc(e.message), 'err', 7000); } });
+      $('#pOff') && ($('#pOff').onclick = async () => { await PUSH.disable(); toast('Upozornění jsou na tomto zařízení vypnutá.'); drawPush(); });
+      $('#pTest') && ($('#pTest').onclick = async () => { try{ const r = await PUSH.test(); toast(r && r.sent ? 'Odesláno. Upozornění by mělo za chvíli pípnout.' : 'Nic se neodeslalo, zkuste upozornění vypnout a znovu zapnout.', r && r.sent ? 'ok' : 'err'); }catch(e){ toast('Nepovedlo se: ' + esc(e.message), 'err'); } });
+    };
+    drawPush();
     const me = (await SB.user())?.email?.toLowerCase();
     const drawTeam = async () => {
       const c = await SB.client(); const {data, error} = await c.from('team').select('email,name,created_at').order('created_at');

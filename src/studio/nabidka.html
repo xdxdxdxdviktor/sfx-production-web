@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0c0a">
+<title>Nabídka | SFX production</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:800 900;font-display:swap;src:url(../assets/fonts/big-shoulders-900-latin.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:800 900;font-display:swap;src:url(../assets/fonts/big-shoulders-900-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(../assets/fonts/hanken-grotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(../assets/fonts/hanken-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+body{margin:0;background:#0e0c0a;color:#f1ece4;font:15px/1.5 'Hanken Grotesk',Helvetica,Arial,sans-serif;padding:28px 16px 140px}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(14,12,10,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(241,236,228,.12)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1px solid rgba(241,236,228,.25);background:rgba(255,255,255,.06);color:inherit;font:650 15px var(inherit);cursor:pointer;text-decoration:none}
+.btn.gold{background:linear-gradient(180deg,#e8d3ad,#c9a878);color:#17110a;border-color:transparent}
+.btn[disabled]{opacity:.5}
+.msg{max-width:640px;margin:60px auto;text-align:center;color:rgba(241,236,228,.7)}
+.msg b{display:block;font:900 34px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:#f1ece4;margin-bottom:10px}
+dialog{border:0;border-radius:22px;padding:24px;background:#16130f;color:#f1ece4;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog input{width:100%;box-sizing:border-box;height:48px;border-radius:12px;border:1px solid rgba(241,236,228,.25);background:#0b0a08;color:inherit;padding:0 14px;font:16px inherit;margin:12px 0 16px}
+dialog h3{margin:0 0 6px;font:900 26px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+</style>
+<style id="ocss"></style>
+</head>
+<body>
+<main id="o"><p class="msg">Načítám nabídku…</p></main>
+<div class="bar no-print" id="bar" hidden>
+  <button class="btn" id="pdf" type="button">⤓ Uložit jako PDF</button>
+  <button class="btn gold" id="acc" type="button">✓ Potvrdit nabídku</button>
+</div>
+<dialog id="dlg"><form method="dialog" id="af"><h3>Potvrdit nabídku</h3><p style="margin:0;color:rgba(241,236,228,.7)">Napište prosím své jméno. Ozveme se s termínem.</p>
+  <input name="n" required autocomplete="name" placeholder="Jméno a příjmení"><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn" value="x" formnovalidate>Zpět</button><button class="btn gold" value="ok">Potvrdit</button></div></form></dialog>
+<script type="module">
+import { SUPABASE, COMPANY } from '../assets/js/config.js';
+import { SETTINGS } from '../assets/js/site-content.js';
+import { offerHTML, OFFER_CSS } from './js/offer.js';
+document.getElementById('ocss').textContent = OFFER_CSS;
+const token = location.hash.slice(1).replace(/[^0-9a-f-]/gi, '');
+const rpc = (fn, args) => fetch(`${SUPABASE.url}/rest/v1/rpc/${fn}`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE.anon, Authorization:'Bearer ' + SUPABASE.anon}, body:JSON.stringify(args)}).then(r => r.ok ? r.json() : Promise.reject(r));
+const box = document.getElementById('o'), bar = document.getElementById('bar');
+async function load(){
+  let q = null; try{ q = token ? await rpc('get_quote', {p_token:token}) : null; }catch(e){}
+  if(!q){ box.innerHTML = `<p class="msg"><b>Nabídka nenalezena</b>Odkaz je neplatný nebo nabídka už není aktivní. Napište nám na ${COMPANY.email || ''}.</p>`; return; }
+  document.title = `Nabídka ${q.number} | SFX production`;
+  box.innerHTML = offerHTML(q, SETTINGS);
+  bar.hidden = false;
+  const expired = q.valid_until && q.valid_until < new Date().toISOString().slice(0,10);
+  const acc = document.getElementById('acc');
+  if(q.status !== 'sent' || expired){ acc.disabled = true; acc.textContent = q.status === 'accepted' ? '✓ Nabídka potvrzena' : expired ? 'Platnost vypršela' : 'Nelze potvrdit'; }
+}
+document.getElementById('pdf').onclick = () => print();
+document.getElementById('acc').onclick = () => document.getElementById('dlg').showModal();
+document.getElementById('dlg').addEventListener('close', async e => {
+  const d = e.target; if(d.returnValue !== 'ok') return;
+  const n = document.getElementById('af').n.value.trim(); if(!n) return;
+  const ok = await rpc('accept_quote', {p_token:token, p_name:n}).catch(() => false);
+  if(ok){ await load(); scrollTo({top:document.body.scrollHeight, behavior:'smooth'}); } else alert('Potvrzení se nepovedlo. Napište nám prosím e-mail.');
+});
+load();
+</script>
+</body>
+</html>

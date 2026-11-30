@@ -58,7 +58,10 @@ export async function render(main){
         <button class="btn icon ghost" data-x aria-label="Zavřít">${ic('x')}</button></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
         ${l.email ? `<a class="btn gold sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Re: poptávka ' + (l.ref_code||''))}">${ic('mail')}<span>Odpovědět</span></a>` : ''}
-        ${l.phone ? `<a class="btn sm" href="tel:${esc(l.phone.replace(/\s/g,''))}">${ic('phone')}<span>${esc(l.phone)}</span></a>` : ''}</div>
+        ${l.phone ? `<a class="btn sm" href="tel:${esc(l.phone.replace(/\s/g,''))}">${ic('phone')}<span>${esc(l.phone)}</span></a>` : ''}
+        <a class="btn sm" href="#/zakazky/novy?lead=${l.id}">${ic('cal')}<span>Zakázka</span></a>
+        <a class="btn sm" href="#/nabidky/novy?lead=${l.id}">${ic('doc')}<span>Nabídka</span></a>
+        ${l.client_id ? `<a class="btn sm ghost" href="#/klienti/${l.client_id}">${ic('users')}<span>Klient</span></a>` : `<button class="btn sm ghost" id="dCl">${ic('users')}<span>Uložit klienta</span></button>`}</div>
       <dl class="dl">
         <dt>Služby</dt><dd>${esc(l.services_label||'—')}</dd><dt>Termín</dt><dd>${esc(l.date||'—')}${l.flexible?' (flexibilní)':''}</dd>
         <dt>Místo</dt><dd>${esc(l.location||'—')}</dd><dt>Rozpočet</dt><dd>${esc(l.budget||'—')}</dd>
@@ -81,6 +84,7 @@ export async function render(main){
     d.addEventListener('click', e => { if(e.target===d || e.target.closest('[data-x]')) close(); });
     const upd = async patch => { Object.assign(l, patch); draw(); try{ await SB.updateLead(l.id, patch); }catch(err){ toast('Neuloženo: ' + esc(err.message), 'err'); } };
     $('#dS', d).addEventListener('change', e => upd({status:e.target.value}));
+    $('#dCl', d) && $('#dCl', d).addEventListener('click', async () => { try{ const { clientFromLead } = await import('./clients.js'); const c = await clientFromLead(l); l.client_id = c.id; toast('Klient je uložený.'); close(); open(l); }catch(err){ toast('Neuloženo: ' + esc(err.message), 'err'); } });
     $('#dA', d).addEventListener('change', e => upd({assignee:e.target.value || null}));
     $('#dArch', d).addEventListener('click', () => { upd({archived:!l.archived}); close(); toast(l.archived ? 'Poptávka je v archivu.' : 'Poptávka je zpět na tabuli.'); });
     $('#dAdd', d).addEventListener('click', async () => { const t = $('#dT', d).value.trim(); if(!t) return;
@@ -88,5 +92,6 @@ export async function render(main){
     $('#dDel', d).addEventListener('click', async () => { if(!await confirmBox({title:'Smazat poptávku?', text:'Smaže se natrvalo i s poznámkami. E-mail s poptávkou vám zůstane.', ok:'Smazat', danger:true})) return;
       try{ await SB.deleteLead(l.id); leads = leads.filter(x => x !== l); draw(); close(); toast('Poptávka je smazaná.'); }catch(err){ toast('Nesmazáno: ' + esc(err.message), 'err'); } });
     document.body.appendChild(d); $('[data-x]', d).focus();
+    d.addEventListener('click', e => { if(e.target.closest('a[href^="#/"]')) close(); });
   };
 }

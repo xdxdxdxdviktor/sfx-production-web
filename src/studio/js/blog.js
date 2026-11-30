@@ -61,6 +61,7 @@ async function editor(main, id){
   }
   const p = structuredClone(orig || {id:'', published:true, date:today(), cat:'video', svcs:[], cover:'', youtube:'', gallery:[], img:'edit', slug:{cs:'', en:''}, cs:{t:'', lead:'', body:''}, en:{t:'', lead:'', body:''}});
   delete p._file; p.slug = p.slug || {cs:'', en:''}; p.en = p.en || {t:'', lead:'', body:''}; p.svcs = p.svcs || [];
+  if(!id){ try{ const d = JSON.parse(sessionStorage.getItem('studio-ai-draft') || 'null'); if(d){ p.cs = {t:d.t || '', lead:d.lead || '', body:d.body || ''}; sessionStorage.removeItem('studio-ai-draft'); } }catch(e){} }
   const pending = new Map();   // repo path → {b64, url} uploaded with the next save
   let lang = 'cs', split = true, dirty = false, saving = false;
   const img = src => pending.get('src' + src)?.url || assetUrl(src);
@@ -80,6 +81,7 @@ async function editor(main, id){
               <button type="button" data-md="h2" title="Mezititulek">${ic('h2')}</button><button type="button" data-md="b" title="Tučně">${ic('bold')}</button><button type="button" data-md="i" title="Kurzíva">${ic('italic')}</button>
               <span class="sep"></span><button type="button" data-md="ul" title="Odrážky">${ic('list')}</button><button type="button" data-md="q" title="Citát">${ic('quote')}</button><button type="button" data-md="a" title="Odkaz">${ic('link')}</button>
               <button type="button" data-md="img" title="Vložit fotku">${ic('image')}<span>Fotka</span></button>
+              <button type="button" data-md="ai" title="Přeložit do angličtiny pomocí AI">${ic('spark')}<span>Přeložit do EN</span></button>
               <button type="button" class="right" data-md="split" title="Náhled vedle textu">${ic('split')}<span>Náhled</span></button></div>
             <div class="mdwrap" id="mdw"><textarea class="ta" id="fB" placeholder="Pište normálně. Mezititulek začněte ## , odrážku pomlčkou."></textarea><article class="prev" id="prev"></article></div>
           </div>
@@ -109,7 +111,7 @@ async function editor(main, id){
       ${id ? `<button class="btn danger" data-p="details" id="del">${ic('trash')}<span>Smazat článek</span></button>` : ''}
     </aside>
   </div>
-  <div class="ed-actions"><span class="st" id="st">Uloženo</span><div style="display:flex;gap:10px"><a class="btn ghost" href="#/blog">Zavřít</a><button class="btn gold" id="save">${ic('rocket')}<span>${id ? 'Uložit a nasadit' : 'Vytvořit článek'}</span></button></div></div>`;
+  <div class="ed-actions"><span class="st" id="st">Uloženo</span><div style="display:flex;gap:10px"><button class="btn" id="bprev">${ic('eye')}<span>Náhled</span></button><button class="btn gold" id="save">${ic('rocket')}<span>${id ? 'Uložit a nasadit' : 'Vytvořit článek'}</span></button></div></div>`;
 
   const F = s => $(s, main);
   const h1 = $('.title h1', main); if(h1 && h1.textContent.length > 28) h1.classList.add('long');
@@ -185,6 +187,11 @@ async function editor(main, id){
     if(k==='a'){ const u = prompt('Adresa odkazu (https://…)'); if(u) wrap('[', `](${u})`, 'text odkazu'); }
     if(k==='img') F('#fileBody').click();
     if(k==='split'){ split = !split; F('#mdw').classList.toggle('solo', !split); }
+    if(k==='ai'){ if(!p.cs.t || !p.cs.body) return toast('Nejdřív napište český článek.', 'err');
+      if(p.en.body && !confirm('Anglická verze už existuje. Přepsat ji překladem?')) return;
+      b.disabled = true; const t = toast('AI překládá článek…', 'busy', 0);
+      import('./ai.js').then(m => m.translateObj({t:p.cs.t, lead:p.cs.lead, body:p.cs.body}, n => t.set(n ? `AI je zdarma, jedna odpověď za 45 s. Překládám za ${n} s…` : 'AI překládá článek…'))).then(en => { p.en = {t:en.t || '', lead:en.lead || '', body:en.body || ''}; touch(); t.set('Přeloženo. Zkontrolujte záložku Angličtina.'); setTimeout(t.close, 4000); })
+        .catch(e => { t.close(); toast('Překlad se nepovedl: ' + esc(e.message), 'err'); }).finally(() => { b.disabled = false; }); }
   });
   ta.addEventListener('keydown', e => { if((e.metaKey||e.ctrlKey) && e.key==='b'){ e.preventDefault(); wrap('**','**'); } if((e.metaKey||e.ctrlKey) && e.key==='i'){ e.preventDefault(); wrap('*','*'); } });
 
@@ -236,6 +243,7 @@ async function editor(main, id){
     saving = false; btn.disabled = false; btn.innerHTML = `${ic('rocket')}<span>Uložit a nasadit</span>`;
   };
   F('#save').addEventListener('click', save);
+  F('#bprev').addEventListener('click', async () => { const { openPreview } = await import('./preview.js'); openPreview({col:'blog', data:{...p, id: id || slugify(p.cs.t) || 'novy-clanek'}, blobs:[...pending].map(([k, v]) => [k.slice(3), v.url])}); });
   const key = e => { if((e.metaKey||e.ctrlKey) && e.key==='s'){ e.preventDefault(); save(); } };
   document.addEventListener('keydown', key);
 

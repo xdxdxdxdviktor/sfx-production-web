@@ -2,6 +2,8 @@
 import { store, textToB64 } from './lib.js';
 
 export const CFG = window.STUDIO || {};
+/* public half of the Web Push key pair (the private half lives only in the database, for the notify function) */
+export const VAPID_PUBLIC = 'BAbYNHrfdOds578Yhhk1MsOeBJlSWGgqRwVowiPcZ0-KB6ihdr9Nw4tYAhn7a_eHY33s8E2Pbinold6PnyLbksg';
 const REPO = CFG.repo, BRANCH = CFG.branch || 'main';
 
 /* ---------- secrets (kept in this browser, or loaded from Supabase after login) ---------- */
@@ -32,6 +34,14 @@ export const GH = {
   async readJSON(p){ return JSON.parse(await this.readText(p)); },
   commits: (n=12) => gh(`/repos/${REPO}/commits?sha=${BRANCH}&per_page=${n}`),
   runs: (n=10) => gh(`/repos/${REPO}/actions/runs?branch=${BRANCH}&per_page=${n}`).then(j => j.workflow_runs || []),
+  tree: () => gh(`/repos/${REPO}/git/trees/${BRANCH}?recursive=1`).then(j => j.tree || []),
+  commitInfo: sha => gh(`/repos/${REPO}/commits/${sha}`),
+  /* file content (base64) at a given commit; large files through the blob API */
+  async b64At(path, ref){
+    const j = await gh(`/repos/${REPO}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${ref}`);
+    if(j.content) return j.content.replace(/\s/g, '');
+    const b = await gh(`/repos/${REPO}/git/blobs/${j.sha}`); return b.content.replace(/\s/g, '');
+  },
   /* one commit with any number of files: [{path, text}|{path, b64}|{path, delete:true}] */
   async commit(files, message){
     const ref = await gh(`/repos/${REPO}/git/ref/heads/${BRANCH}`);
@@ -121,5 +131,29 @@ export const SB = {
   async leads(){ const c = await this.client(); const {data, error} = await c.from('leads').select('*').order('created_at', {ascending:false}).limit(500); if(error) throw error; return data; },
   async updateLead(id, patch){ const c = await this.client(); const {error} = await c.from('leads').update({...patch, updated_at:new Date().toISOString()}).eq('id', id); if(error) throw error; },
   async deleteLead(id){ const c = await this.client(); const {error} = await c.from('leads').delete().eq('id', id); if(error) throw error; },
+  /* table access for the business views (RLS keeps it team-only) */
+  async from(t){ return (await this.client()).from(t); },
+  async rpc(fn, args){ const c = await this.client(); const {data, error} = await c.rpc(fn, args); if(error) throw error; return data; },
+  async invoke(fn, body){ const c = await this.client(); const {data, error} = await c.functions.invoke(fn, {body}); if(error) throw error; return data; },
   async newCount(){ try{ const c = await this.client(); const {count} = await c.from('leads').select('id', {count:'exact', head:true}).eq('status','new'); return count || 0; }catch(e){ return 0; } }
+};
+
+/* ---------- phone notifications (Web Push) ---------- */
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+export const PUSH = {
+  supported: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+  standalone: () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true,
+  ios: () => /iPhone|iPad|iPod/.test(navigator.userAgent),
+  async reg(){ return navigator.serviceWorker.register('sw.js'); },
+  async current(){ if(!this.supported()) return null; const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; },
+  async enable(email){
+    const perm = await Notification.requestPermission(); if(perm !== 'granted') throw new Error('Upozornění nejsou povolená. Povolte je v nastavení prohlížeče.');
+    const r = await this.reg(); await navigator.serviceWorker.ready;
+    const sub = await r.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64u(VAPID_PUBLIC)});
+    const j = sub.toJSON();
+    const {error} = await (await SB.from('push_subscriptions')).upsert({endpoint:j.endpoint, keys:j.keys, user_email:email});
+    if(error) throw error; return true;
+  },
+  async disable(){ const s = await this.current(); if(!s) return; await (await SB.from('push_subscriptions')).delete().eq('endpoint', s.endpoint); await s.unsubscribe(); },
+  test: () => SB.invoke('notify', {kind:'test'})
 };

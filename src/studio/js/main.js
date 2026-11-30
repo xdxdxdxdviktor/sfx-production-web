@@ -2,14 +2,24 @@
 import { $, $$, esc, ic, store, toast, ago } from './lib.js';
 import { CFG, GH, SB, secrets, deploys } from './api.js';
 
+/* g: sidebar group (prace = business, web = website) */
 const ROUTES = {
-  prehled:   {t:'Přehled',    icon:'home',  load:() => import('./dashboard.js')},
-  blog:      {t:'Blog',       icon:'pen',   load:() => import('./blog.js')},
-  obsah:     {t:'Obsah webu', icon:'film',  load:() => import('./content.js')},
-  statistiky:{t:'Statistiky', icon:'chart', load:() => import('./stats.js')},
-  poptavky:  {t:'Poptávky',   icon:'inbox', load:() => import('./leads.js')},
-  nastaveni: {t:'Nastavení',  icon:'gear',  load:() => import('./settings.js')},
+  prehled:   {t:'Přehled',     icon:'home',    g:'prace', load:() => import('./dashboard.js')},
+  poptavky:  {t:'Poptávky',    icon:'inbox',   g:'prace', load:() => import('./leads.js')},
+  zakazky:   {t:'Zakázky',     icon:'cal',     g:'prace', load:() => import('./jobs.js')},
+  nabidky:   {t:'Nabídky',     icon:'doc',     g:'prace', load:() => import('./quotes.js')},
+  klienti:   {t:'Klienti',     icon:'users',   g:'prace', load:() => import('./clients.js')},
+  obsah:     {t:'Obsah webu',  icon:'film',    g:'web',   load:() => import('./content.js')},
+  blog:      {t:'Blog',        icon:'pen',     g:'web',   load:() => import('./blog.js')},
+  media:     {t:'Média',       icon:'image',   g:'web',   load:() => import('./media.js')},
+  seo:       {t:'SEO centrum', icon:'search',  g:'web',   load:() => import('./seo.js')},
+  statistiky:{t:'Statistiky',  icon:'chart',   g:'web',   load:() => import('./stats.js')},
+  historie:  {t:'Historie',    icon:'refresh', g:'web',   load:() => import('./history.js')},
+  asistent:  {t:'AI asistent', icon:'spark',   g:'web',   load:() => import('./ai.js')},
+  rychla:    {t:'Rychlá ukázka', icon:'bolt',  g:'none',  load:() => import('./quick.js')},
+  nastaveni: {t:'Nastavení',   icon:'gear',    g:'none',  load:() => import('./settings.js')},
 };
+const navLinks = g => Object.entries(ROUTES).filter(([,r]) => r.g === g).map(([k,r]) => `<a href="#/${k}" data-r="${k}">${ic(r.icon)}<span>${r.t}</span>${k==='poptavky'?'<span class="badge" id="leadBadge" hidden></span>':k==='asistent'?'<i>BETA</i>':''}</a>`).join('');
 const CMS = [
   ['film', 'Ukázky práce', 'portfolio'], ['image', 'Služby', 'services'], ['home', 'Úvodní stránka', 'pages/home'], ['users', 'O nás', 'pages/about'], ['quote', 'Reference', 'references'], ['mail', 'Kontakty a fakturace', 'pages/settings']];
 export const user = {name:'', login:'', avatar:''};   // the person signed in to the Studio
@@ -80,10 +90,9 @@ function shell(){
     <aside class="side" aria-label="Navigace">
       <a class="brand" href="#/prehled"><img src="../assets/img/logo.webp" alt="SFX production"><span>Studio</span></a>
       <nav class="nav" id="nav">
-        ${Object.entries(ROUTES).filter(([k])=>k!=='nastaveni').map(([k,r],i)=>`<a href="#/${k}" data-r="${k}">${ic(r.icon)}<span>${r.t}</span>${k==='poptavky'?'<span class="badge" id="leadBadge" hidden></span>':`<i>0${i+1}</i>`}</a>`).join('')}
+        <div class="nav-label">Práce</div>${navLinks('prace')}
         <div class="nav-sep"></div>
-        <div class="nav-label">Obsah webu</div>
-        ${CMS.map(([i,t,c])=>`<a href="#/obsah/${c}" data-c="${c}">${ic(i)}<span>${t}</span></a>`).join('')}
+        <div class="nav-label">Web</div>${navLinks('web')}
         <div class="nav-sep"></div>
         <a href="#/nastaveni" data-r="nastaveni">${ic('gear')}<span>Nastavení</span></a>
         <a href="${esc(CFG.site)}/" target="_blank" rel="noopener">${ic('globe')}<span>Otevřít web</span>${ic('ext')}</a>
@@ -102,13 +111,15 @@ function shell(){
   </div>
   <nav class="tabbar" id="tabbar" aria-label="Hlavní navigace">
     <a href="#/prehled" data-r="prehled">${ic('home')}<span>Přehled</span></a>
-    <a href="#/obsah" data-r="obsah">${ic('film')}<span>Obsah</span></a>
-    <a href="#/blog/novy" class="fab" aria-label="Nový článek">${ic('plus')}</a>
     <a href="#/poptavky" data-r="poptavky">${ic('inbox')}<span>Poptávky</span><i class="tb-badge" id="tbBadge" hidden></i></a>
-    <a href="#/statistiky" data-r="statistiky">${ic('chart')}<span>Statistiky</span></a>
+    <button type="button" class="fab" id="fab" aria-label="Vytvořit">${ic('plus')}</button>
+    <a href="#/zakazky" data-r="zakazky">${ic('cal')}<span>Zakázky</span></a>
+    <button type="button" data-r="menu" id="menuTab">${ic('menu')}<span>Menu</span></button>
   </nav>`;
   $('#logout').addEventListener('click', async () => { secrets.gh = ''; secrets.umami = SB.enabled() ? '' : secrets.umami; await SB.signOut(); location.hash = ''; loginView(); });
   $('#moreBtn').addEventListener('click', moreSheet);
+  $('#menuTab').addEventListener('click', moreSheet);
+  $('#fab').addEventListener('click', createSheet);
   deploys.on(runs => {
     const p = $('#dpill'); if(!p) return; const r = runs[0];
     p.classList.remove('busy','fail');
@@ -128,8 +139,11 @@ function moreSheet(){
   d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Další volby"><span class="grab"></span>
     <div class="me" style="padding:0 0 14px">${user.avatar?`<img src="${esc(user.avatar)}" alt="">`:`<span class="av">${esc((user.name||'?')[0])}</span>`}<div><b>${esc(user.name||user.login)}</b><small>${esc(handle())}</small></div></div>
     ${p ? p.outerHTML.replace('id="dpill"','') : ''}
-    <div class="sheet-label">Obsah webu</div>
-    <div class="sheet-grid"><a href="#/blog">${ic('pen')}<span>Blog</span></a>${CMS.map(([i,t,c])=>`<a href="#/obsah/${c}">${ic(i)}<span>${t}</span></a>`).join('')}<a href="#/statistiky">${ic('chart')}<span>Statistiky</span></a></div>
+    <div class="sheet-label">Práce</div>
+    <div class="sheet-grid g3">${['nabidky','klienti','zakazky'].map(k => `<a href="#/${k}">${ic(ROUTES[k].icon)}<span>${ROUTES[k].t}</span></a>`).join('')}</div>
+    <div class="sheet-label">Web</div>
+    <div class="sheet-grid g3">${['obsah','blog','media','seo','statistiky','historie'].map(k => `<a href="#/${k}">${ic(ROUTES[k].icon)}<span>${ROUTES[k].t}</span></a>`).join('')}</div>
+    <a class="ai-banner" href="#/asistent">${ic('spark')}<div><b>AI asistent <i>BETA</i></b><span>Napíše článek, přeloží, navrhne texty pro Google</span></div></a>
     <div class="sheet-list">
       <a href="#/nastaveni">${ic('gear')}<span>Nastavení</span></a>
       <a href="${esc(CFG.site)}/" target="_blank" rel="noopener">${ic('globe')}<span>Otevřít web</span>${ic('ext')}</a>
@@ -137,6 +151,17 @@ function moreSheet(){
   const close = () => { d.classList.add('out'); setTimeout(() => d.remove(), 250); };
   d.addEventListener('click', e => { if(e.target === d || e.target.closest('a')) close(); });
   $('#sOut', d).addEventListener('click', () => { close(); $('#logout').click(); });
+  document.body.appendChild(d);
+}
+
+/* the + button: quick create */
+function createSheet(){
+  const d = document.createElement('div'); d.className = 'sheet';
+  const A = [['pen','Nový článek','#/blog/novy'],['bolt','Rychlá ukázka','#/rychla'],['cal','Nová zakázka','#/zakazky/novy'],['doc','Nová nabídka','#/nabidky/novy'],['users','Nový klient','#/klienti/novy'],['upload','Nahrát fotky','#/media/nahrat'],['quote','Požádat o referenci','#/obsah/references/pozadat'],['spark','Zeptat se AI','#/asistent']];
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="Vytvořit"><span class="grab"></span><div class="sheet-label" style="margin-top:4px">Vytvořit</div>
+    <div class="sheet-grid g2">${A.map(([i,t,h]) => `<a href="${h}">${ic(i)}<span>${t}</span></a>`).join('')}</div></div>`;
+  const close = () => { d.classList.add('out'); setTimeout(() => d.remove(), 250); };
+  d.addEventListener('click', e => { if(e.target === d || e.target.closest('a')) close(); });
   document.body.appendChild(d);
 }
 
@@ -151,13 +176,13 @@ export const setGuard = fn => { guard = fn; };
 async function route(){
   if(guard && !(await guard())){ history.replaceState(null, '', guard.hash); return; }
   guard = null;
-  const [, name='prehled', ...rest] = (location.hash || '#/prehled').split('/');
+  const [, rawName='prehled', ...rest] = (location.hash || '#/prehled').split('/');
+  const name = rawName.split('?')[0] || 'prehled';
   const r = ROUTES[name] || ROUTES.prehled;
-  const tabName = name === 'blog' ? 'obsah' : name;
+  const tabName = ['prehled','poptavky','zakazky'].includes(name) ? name : 'menu';
   $$('#nav a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (ROUTES[name] ? name : 'prehled') && !(name === 'obsah' && rest[0])));
-  $$('#nav a[data-c]').forEach(a => a.classList.toggle('on', name === 'obsah' && rest.join('/').startsWith(a.dataset.c)));
-  $$('#tabbar a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === (ROUTES[tabName] ? tabName : 'prehled')));
-  document.body.classList.toggle('editing', (name === 'blog' && rest.length > 0) || (name === 'obsah' && (rest.length > 1)));
+  $$('#tabbar [data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === tabName));
+  document.body.classList.toggle('editing', (name === 'blog' && rest.length > 0) || (name === 'obsah' && rest.length > 1) || (['zakazky','nabidky','klienti'].includes(name) && rest.length > 0) || name === 'rychla');
   document.title = `${r.t} · SFX Studio`;
   if(cleanup){ try{ cleanup(); }catch(e){} cleanup = null; }
   const main = $('#main'); main.innerHTML = '';
@@ -226,6 +251,7 @@ async function boot(){
     } else Object.assign(user, {name: me.name || me.login, login: me.login, avatar: me.avatar_url});
   }catch(e){ secrets.gh = ''; if(SB.enabled()) return githubView(); return loginView(e.status===401 ? 'Klíč je neplatný nebo vypršel. Vložte nový.' : e.message); }
   shell(); route();
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 boot();
 export { toast };

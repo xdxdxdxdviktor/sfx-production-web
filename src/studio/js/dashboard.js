@@ -16,14 +16,17 @@ export async function render(main){
       <a class="card kpi span-3 link" id="kLeads" href="#/poptavky" style="text-decoration:none"><small>${ic('inbox')}Nové poptávky</small><div class="v">—</div><div class="d">načítám…</div></a>
       <a class="card kpi span-3 link" id="kPosts" href="#/blog" style="text-decoration:none"><small>${ic('pen')}Články na blogu</small><div class="v">—</div><div class="d">načítám…</div></a>
     </div>
+    ${SB.enabled() ? `<div class="grid g-12" style="margin-bottom:18px" id="biz">
+      <section class="card span-6"><div class="card-h"><h2>Nejbližší natáčení</h2><a href="#/zakazky">Kalendář →</a></div><ul class="timeline" id="dJobs"><li><div class="skel" style="height:30px;grid-column:1/-1"></div></li></ul></section>
+      <section class="card span-6"><div class="card-h"><h2>Nabídky</h2><a href="#/nabidky">Všechny →</a></div><ul class="timeline" id="dQuotes"><li><div class="skel" style="height:30px;grid-column:1/-1"></div></li></ul></section></div>` : ''}
     <div class="grid g-12" style="margin-bottom:18px">
       <section class="card span-8"><div class="card-h"><h2>Návštěvnost · 30 dní</h2><a href="#/statistiky">Statistiky →</a></div><div class="chart" id="chart"><div class="skel" style="height:100%"></div></div></section>
       <section class="card span-4"><div class="card-h"><h2>Rychlé akce</h2></div>
         <div class="quick">
           <a href="#/blog/novy">${ic('plus')}<div><b>Nový článek</b><small>s náhledem a SEO</small></div></a>
-          <a href="#/obsah/portfolio/novy">${ic('film')}<div><b>Nová ukázka</b><small>video do portfolia</small></div></a>
-          <a href="#/obsah/services">${ic('image')}<div><b>Fotky ke službám</b><small>galerie a texty</small></div></a>
-          <a href="${esc(CFG.site)}/" target="_blank" rel="noopener">${ic('globe')}<div><b>Otevřít web</b><small>živá verze</small></div></a>
+          <a href="#/rychla">${ic('bolt')}<div><b>Rychlá ukázka</b><small>fotka + YouTube</small></div></a>
+          <a href="#/zakazky/novy">${ic('cal')}<div><b>Nová zakázka</b><small>do kalendáře</small></div></a>
+          <a href="#/nabidky/novy">${ic('doc')}<div><b>Nová nabídka</b><small>PDF pro klienta</small></div></a>
         </div></section>
     </div>
     <div class="grid g-12">
@@ -49,6 +52,16 @@ export async function render(main){
   /* enquiries */
   if(SB.enabled()) SB.newCount().then(n => { $('#kLeads .v').textContent = fmtN(n); $('#kLeads .d').textContent = n ? 'čekají na odpověď' : 'vše vyřízeno'; });
   else { $('#kLeads .v').textContent = '—'; $('#kLeads .d').innerHTML = 'Zatím chodí jen e-mailem. <b style="color:var(--gold)">Zapnout →</b>'; }
+
+  /* shoots + quotes */
+  if(SB.enabled()) (async () => {
+    const { J_ST } = await import('./jobs.js'), { Q_ST } = await import('./quotes.js'), { totals } = await import('./offer.js'), { czk, fmtDate } = await import('./lib.js');
+    const today = new Date().toISOString().slice(0,10);
+    const {data:j} = await (await SB.from('jobs')).select('id,title,start_date,start_time,location,status').gte('start_date', today).neq('status','cancelled').order('start_date').limit(4);
+    $('#dJobs').innerHTML = (j||[]).map(x => `<li><span class="hub-i sm">${ic('cal')}</span><div><b><a href="#/zakazky/${x.id}">${esc(x.title)}</a></b><small>${fmtDate(x.start_date)}${x.start_time ? ' · ' + esc(x.start_time) : ''}${x.location ? ' · ' + esc(x.location) : ''}</small></div><span class="tag ${J_ST[x.status][1]}">${J_ST[x.status][0]}</span></li>`).join('') || `<li><span class="muted" style="grid-column:1/-1">Nic naplánováno. <a href="#/zakazky/novy" style="color:var(--gold)">Přidat zakázku</a></span></li>`;
+    const {data:q} = await (await SB.from('quotes')).select('id,number,client_name,client_company,status,items,discount,vat_rate').in('status', ['sent','accepted']).order('created_at', {ascending:false}).limit(4);
+    $('#dQuotes').innerHTML = (q||[]).map(x => `<li><span class="hub-i sm">${ic('doc')}</span><div><b><a href="#/nabidky/${x.id}">${esc(x.client_company || x.client_name || '')} · ${czk(totals(x).total)}</a></b><small>č. ${esc(x.number || '')}</small></div><span class="tag ${Q_ST[x.status][1]}">${Q_ST[x.status][0]}</span></li>`).join('') || `<li><span class="muted" style="grid-column:1/-1">Žádné rozeslané nabídky.</span></li>`;
+  })().catch(() => {});
 
   /* posts */
   loadPosts().then(ps => {

@@ -151,6 +151,7 @@ export function createForm(root, fields, data, {relations = {}, onChange = () =>
     /* files to commit together with the JSON (only uploads still referenced) */
     files(){ const used = JSON.stringify(data); return [...pending].filter(([k]) => used.includes(k.slice(3))).map(([path, v]) => ({path, b64:v.b64})); },
     clear(){ pending.clear(); },
+    blobs(){ return [...pending].map(([k, v]) => [k.slice(3), v.url]); },
     get lang(){ return lang; }
   };
 }

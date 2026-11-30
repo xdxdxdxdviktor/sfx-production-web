@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e0c0a">
+<title>Reference | SFX production</title>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:800 900;font-display:swap;src:url(../assets/fonts/big-shoulders-900-latin.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:800 900;font-display:swap;src:url(../assets/fonts/big-shoulders-900-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(../assets/fonts/hanken-grotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:100 900;font-display:swap;src:url(../assets/fonts/hanken-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(800px 500px at 20% -10%,rgba(216,190,146,.16),transparent 70%),#0b0a08;color:#f1ece4;font:16px/1.55 'Hanken Grotesk',Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:36px 20px 60px}
+.logo{height:30px}
+h1{font:900 clamp(42px,11vw,64px)/.9 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:28px 0 12px}
+h1 em{font-style:normal;color:#d8be92}
+p.lead{color:rgba(241,236,228,.72);margin:0 0 26px}
+label{display:block;margin:0 0 16px}
+label>span{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(241,236,228,.6);margin-bottom:8px}
+input,textarea,select{width:100%;border:1px solid rgba(241,236,228,.18);background:rgba(0,0,0,.4);color:inherit;border-radius:14px;padding:13px 15px;font:16px inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:rgba(216,190,146,.7);box-shadow:0 0 0 4px rgba(216,190,146,.12)}
+textarea{min-height:140px;resize:vertical}
+.stars{display:flex;gap:6px}
+.stars button{width:46px;height:46px;border-radius:12px;border:1px solid rgba(241,236,228,.18);background:none;color:rgba(241,236,228,.3);font-size:24px;cursor:pointer}
+.stars button.on{color:#d8be92;border-color:rgba(216,190,146,.6);background:rgba(216,190,146,.08)}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(241,236,228,.75);text-transform:none;letter-spacing:0;font-weight:400}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#d8be92}
+button.go{width:100%;height:54px;border:0;border-radius:999px;background:linear-gradient(180deg,#ecd8b3,#c4a271);color:#17110a;font:700 16px inherit;cursor:pointer;margin-top:8px}
+button.go[disabled]{opacity:.6}
+.err{color:#ff9a8d;min-height:22px;font-size:14px}
+.done{text-align:center;padding-top:30px}
+.done a{display:inline-flex;margin-top:18px;height:52px;align-items:center;padding:0 24px;border-radius:999px;border:1px solid rgba(216,190,146,.5);color:#d8be92;text-decoration:none;font-weight:700}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main id="m">
+  <img class="logo" src="../assets/img/logo.webp" alt="SFX production">
+  <h1>Jak se vám<br><em>s námi pracovalo?</em></h1>
+  <p class="lead">Pár vět nám moc pomůže. S vaším souhlasem je zveřejníme na webu u ukázek naší práce.</p>
+  <form id="f" novalidate>
+    <label><span>Vaše hodnocení</span><div class="stars" id="st"></div></label>
+    <label><span>Reference</span><textarea name="quote" required minlength="10" maxlength="1500" placeholder="Co se vám na spolupráci líbilo, jak dopadlo video nebo fotky…"></textarea></label>
+    <label><span>Jméno a příjmení</span><input name="name" required maxlength="120" autocomplete="name"></label>
+    <label><span>Firma (nepovinné)</span><input name="company" maxlength="160" autocomplete="organization"></label>
+    <label><span>Vaše role (nepovinné)</span><input name="role" maxlength="120" placeholder="Např. realitní makléř, majitel kavárny"></label>
+    <label><span>K jakému projektu (nepovinné)</span><select name="project" id="pr"><option value="">—</option></select></label>
+    <label><span>Váš web (nepovinné)</span><input name="link" maxlength="300" inputmode="url" placeholder="https://"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" name="consent" required><span style="display:inline;margin:0">Souhlasím se zveřejněním reference se svým jménem (a firmou) na webu SFX production.</span></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="go" type="submit">Odeslat referenci</button>
+  </form>
+</main>
+<script type="module">
+import { SUPABASE } from '../assets/js/config.js';
+import { SETTINGS, WORK } from '../assets/js/site-content.js';
+const f = document.getElementById('f'), P = new URLSearchParams(location.search); let rating = 5; const t0 = Date.now();
+f.name.value = P.get('n') || ''; f.company.value = P.get('c') || '';
+const st = document.getElementById('st'); st.innerHTML = [1,2,3,4,5].map(i => `<button type="button" data-r="${i}" aria-label="${i} z 5">★</button>`).join('');
+const paint = () => [...st.children].forEach(b => b.classList.toggle('on', +b.dataset.r <= rating)); paint();
+st.onclick = e => { const b = e.target.closest('[data-r]'); if(b){ rating = +b.dataset.r; paint(); } };
+const pr = document.getElementById('pr'); for(const w of WORK || []) pr.insertAdjacentHTML('beforeend', `<option value="${w.id}">${w.cs.t.replace(/</g,'&lt;')}</option>`);
+if(P.get('p')) pr.value = P.get('p');
+f.onsubmit = async e => {
+  e.preventDefault(); const err = document.getElementById('err'); err.textContent = '';
+  if(f.website.value || Date.now() - t0 < 3000) return;  // bots
+  if(f.quote.value.trim().length < 10) return err.textContent = 'Napište prosím aspoň jednu větu.';
+  if(!f.name.value.trim()) return err.textContent = 'Doplňte prosím jméno.';
+  if(!f.consent.checked) return err.textContent = 'Bez souhlasu referenci nemůžeme zveřejnit.';
+  const b = f.querySelector('.go'); b.disabled = true; b.textContent = 'Odesílám…';
+  const row = {name:f.name.value.trim(), company:f.company.value.trim() || null, role:f.role.value.trim() || null, quote:f.quote.value.trim(), rating, project:f.project.value || null, link:f.link.value.trim() || null, consent:true};
+  const r = await fetch(`${SUPABASE.url}/rest/v1/review_submissions`, {method:'POST', headers:{'Content-Type':'application/json', apikey:SUPABASE.anon, Authorization:'Bearer ' + SUPABASE.anon, Prefer:'return=minimal'}, body:JSON.stringify(row)}).catch(() => null);
+  if(!r || !r.ok){ b.disabled = false; b.textContent = 'Odeslat referenci'; return err.textContent = 'Odeslání se nepovedlo. Zkuste to prosím za chvíli znovu.'; }
+  const g = (SETTINGS.company?.sameAs || []).map(x => typeof x === 'string' ? x : (x && (x.item || x.value)) || '').find(u => /google\.|g\.page|goo\.gl\/maps/.test(u));
+  document.getElementById('m').innerHTML = `<img class="logo" src="../assets/img/logo.webp" alt="SFX production"><div class="done"><h1>Děkujeme<em>!</em></h1><p class="lead">Moc si toho vážíme. Referenci po kontrole zveřejníme na webu.</p>
+    ${g && rating >= 4 ? `<p class="lead" style="margin:0">Pomůžete nám ještě hodnocením na Googlu? Zabere to minutu.</p><a href="${g}" target="_blank" rel="noopener">★ Ohodnotit na Googlu</a>` : ''}</div>`;
+};
+</script>
+</body>
+</html>

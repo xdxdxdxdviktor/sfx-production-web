@@ -25,7 +25,7 @@ const { PATHS, LANGS, svcPath, postPath, regionPath } = await import('./src/js/r
 const P = await import('./src/js/pages.js');
 const { cmsConfig } = await import('./src/admin/cms-config.mjs');
 
-const BROWSER_JS = ['app.js','ui.js','config.js','site-content.js','i18n.js','services.js','posts.js','icons.js','routes.js','camera3d.js','db.js'];
+const BROWSER_JS = ['app.js','ui.js','config.js','site-content.js','i18n.js','services.js','posts.js','icons.js','routes.js','camera3d.js','db.js','pages.js','legal.js'];  // pages + legal: used by the SFX Studio preview
 const today = new Date().toISOString().slice(0,10);
 const hash = buf => crypto.createHash('sha1').update(buf).digest('hex').slice(0,10);
 const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, data); };
@@ -107,6 +107,7 @@ write('admin/config.yml', '# Generated from src/admin/cms-config.mjs (YAML is a 
 
 /* 5b) SFX Studio – the team's own admin panel (blog, statistics, enquiries) */
 copyDir(path.join(SRC,'studio'), path.join(OUT,'studio'));
+fs.copyFileSync(path.join(ROOT,'tools','content-core.mjs'), path.join(OUT,'studio','js','content-core.js'));   // same converter as the build, for the preview
 const studioV = hash(fs.readdirSync(path.join(SRC,'studio','js')).map(f=>fs.readFileSync(path.join(SRC,'studio','js',f))).concat(fs.readFileSync(path.join(SRC,'studio','studio.css'))).join(''));
 const studioCfg = {repo:GITHUB.repo, branch:GITHUB.branch, site:SITE, umamiWebsite: ANALYTICS.provider==='umami' ? ANALYTICS.id : '', supabase: SUPABASE};
 write('studio/index.html', `<!doctype html>
